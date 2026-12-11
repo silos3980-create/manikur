@@ -4,8 +4,7 @@ export async function handleBooking(request, env, fetcher = fetch) {
     status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' }
   });
   if (request.method !== 'POST') return reply(405, { error: 'Разрешён только POST.' });
-  const { SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, TURNSTILE_SECRET_KEY, SITE_ORIGIN, BOOKING_ENABLED } = env;
-  if (BOOKING_ENABLED !== 'true') return reply(503, { error: 'Онлайн-запись пока закрыта. Позвоните мастеру.' });
+  const { SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, TURNSTILE_SECRET_KEY, SITE_ORIGIN } = env;
   if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY || !TURNSTILE_SECRET_KEY || !SITE_ORIGIN) {
     return reply(503, { error: 'Запись ещё не настроена. Свяжитесь с мастером.' });
   }
