@@ -5,6 +5,11 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # The Supabase project URL is public by design: the browser needs it (with the
+  # publishable key) and it is shipped in config.js. Don't let secrets scanning
+  # fail the build because of it. Real secrets (service role key, Turnstile
+  # secret) are only read by the function at runtime and are still scanned.
+  SECRETS_SCAN_OMIT_KEYS = "SUPABASE_URL"
 
 [[headers]]
   for = "/*"
